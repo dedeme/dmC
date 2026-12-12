@@ -1,4 +1,4 @@
-SO = libmkt-202602
+SO = libmkt
 LIB = kut
 
 C_FILES = $(wildcard src/*.c) $(wildcard src/*/*.c) $(wildcard src/*/*/*.c)

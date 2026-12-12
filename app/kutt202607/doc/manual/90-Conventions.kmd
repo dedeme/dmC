@@ -10,9 +10,11 @@ title = Conventions
 * Every symbol start with lowercase, except in Arrays and dictionaries that
   starts with uppecase. (*Book* instead of *book*)
 
-* Array symbols, to be used as options, end in 'Op'. (*elementOp* instead of *element*)
+* Array symbols, to be used as options, start with lowercase and end in 'Op'.
+  (*elementOp* instead of *element*)
 
-* Array symbols, to be used as variables, end in 'V'. (*ageV* instead of *age*)
+* Array symbols, to be used as variables, start with lowercase. (*age* instead
+  of *age*)
 
 * Defined types of functions end in 'Fn'. (*searchFn* instead of *search*)
 

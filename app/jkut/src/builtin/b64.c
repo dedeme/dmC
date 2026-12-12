@@ -1,4 +1,4 @@
-// Copyright 16-Aug-2026 ºDeme
+// Copyright 29-Sep-2026 ºDeme
 // GNU General Public License - V3 <http://www.gnu.org/licenses/>
 
 char *b64_bget (void) {return

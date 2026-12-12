@@ -268,15 +268,17 @@ static Token *read_string (CharRd *chr, char ch) {
                 default: {
                   buf_cadd(bf, '"');
                   buf_cadd(bf, '"');
-                  buf_cadd(bf, ch);
+                  buf_cadd(bf, ch3);
                 }
               }
+              break;
             }
             default: {
               buf_cadd(bf, '"');
-              buf_cadd(bf, ch);
+              buf_cadd(bf, ch2);
             }
           }
+          break;
         }
         default:
           buf_cadd(bf, ch);

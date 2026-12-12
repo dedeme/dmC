@@ -34,3 +34,11 @@ char *fns_cut_msg (char *msg, int len) {
   if (arr_size(rs) <= len) return msg;
   return str_f("%s...", arr_join(arr_take(rs, len - 3), ""));
 }
+
+char *fns_cut_path (char *path) {
+  int ix = str_index(path, "/src/");
+  return ix == -1
+    ? path
+    : str_right(path, ix + 5)
+  ;
+}

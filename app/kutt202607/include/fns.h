@@ -28,4 +28,8 @@ char *fns_fun_code (Arr *fns);
 /// Returns 'msg' cut to 'len' runes.
 char *fns_cut_msg (char *msg, int len);
 
+/// Returns 'path' cut from the first "/src/" to the end.
+/// If '/src/' is not found, the complete path is returned.
+char *fns_cut_path (char *path);
+
 #endif

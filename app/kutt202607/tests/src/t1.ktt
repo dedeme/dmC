@@ -3,7 +3,9 @@ i0 = 12;
 s0 = "abc";
 
 {
-
+  sys.println(str.fmt("%v%v%v%v", [. 1, 2, 3, 4]));
+  sys.println(mFILE);
+  sys.println(sys.pos());
   trace [ [1, 2], [ 3, 4], []];
   sys.println({"a": [1.0, 2.0], "ñ": [3.2, 4.0], empty: []});
   sys.println([."xxx", 3, true, 12_571.75]);
@@ -51,7 +53,7 @@ s0 = "abc";
   b1 = true;
   b2 = false;
   b3 = b1 & b2;
- sys.println(b3);
+  sys.println(b3);
 
   i1 = 5;
   i2 = 2;
@@ -72,4 +74,10 @@ s0 = "abc";
   sys.println(4);
 
   sys.println("Four:", 4);
+
+  sys.println("""
+    "this"
+      is
+    some thing
+  """);
 }

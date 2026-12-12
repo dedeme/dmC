@@ -1,4 +1,4 @@
-// Copyright 16-Aug-2026 ºDeme
+// Copyright 29-Sep-2026 ºDeme
 // GNU General Public License - V3 <http://www.gnu.org/licenses/>
 
 char *client_bget (void) {return
@@ -113,27 +113,6 @@ char *client_bget (void) {return
   "export function level () {\n"
   "  sys.$params(arguments.length, 0);\n"
   "  return levelV;\n"
-  "}\n"
-  "\n"
-  "// \\{*...} -> <promise>{*...}\n"
-  "export async function longRun (rq) {\n"
-  "  sys.$params(arguments.length, 1);\n"
-  "\n"
-  "  const tm = timer.mk(1000);\n"
-  "  let count = 0;\n"
-  "  rq[\"longRunFile\"] = \"\";\n"
-  "  let rp = await send(rq);\n"
-  "\n"
-  "  if (dic.hasKey(rp, \"longRunEnd\") && rp[\"longRunEnd\"]) return rp;\n"
-  "\n"
-  "  timer.run(tm, async () => {\n"
-  "    rp = await send(rq);\n"
-  "    ++count;\n"
-  "\n"
-  "    if (dic.hasKey(rp, \"longRunEnd\") && rp[\"longRunEnd\"]) timer.stop(tm);\n"
-  "    else if (count >= 60) throw Error(\"Long run time over\");\n"
-  "    return rp;\n"
-  "  });\n"
   "}\n"
   "\n"
   "// \\-> s\n"

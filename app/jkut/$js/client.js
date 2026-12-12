@@ -111,27 +111,6 @@ export function level () {
   return levelV;
 }
 
-// \{*...} -> <promise>{*...}
-export async function longRun (rq) {
-  sys.$params(arguments.length, 1);
-
-  const tm = timer.mk(1000);
-  let count = 0;
-  rq["longRunFile"] = "";
-  let rp = await send(rq);
-
-  if (dic.hasKey(rp, "longRunEnd") && rp["longRunEnd"]) return rp;
-
-  timer.run(tm, async () => {
-    rp = await send(rq);
-    ++count;
-
-    if (dic.hasKey(rp, "longRunEnd") && rp["longRunEnd"]) timer.stop(tm);
-    else if (count >= 60) throw Error("Long run time over");
-    return rp;
-  });
-}
-
 // \-> s
 export function sessionId () {
   sys.$params(arguments.length, 0);

@@ -272,8 +272,8 @@ WrERs *expWriter_run(WrCtx *ctx, Exp *ex) {
             ctx, ln, str_f("Wrong function type (%s)", type_to_str(ft))
           );
         return wrERs_fail(ctx, ln, str_f(
-          "Parameters number of type (%d) and function (%d) does not match",
-          type_fnpars(tp), arr_size(pars)
+          "Parameters number of type %s (%d) and function (%d) does not match",
+          type_to_str(ft), type_fnpars(tp), arr_size(pars)
         ));
       }
 
@@ -1029,6 +1029,15 @@ WrERs *expWriter_parenthesis (WrCtx *ctx, Exp *ex, int is_stat) {
         return wrERs_mk(type_bool(), "", "");
       }
     }
+    if (str_eq(sym, "pos")) {
+      if (arr_size(pars) != 0)
+        return wrERs_failE(
+          ctx, fn->ln, "0 parameters", math_itos(arr_size(pars))
+        );
+      return wrERs_mk(type_string(), "", str_f(
+        "((Val)%s)", js_ws(fns_mk_pos(fns_cut_path(ctx->md_path), ex->ln))
+      ));
+    }
     if (
       str_eq(mod, "arr") &&
       !opt_get(wrCtx_get_symbol(ctx, "arr")) &&
@@ -1065,6 +1074,23 @@ WrERs *expWriter_parenthesis (WrCtx *ctx, Exp *ex, int is_stat) {
           return wrERs_fail(ctx, e->ln, str_f(
             "%s: Inner functions can not be in container", exp_to_str(e)
           ));
+        // Continue as normal function.
+      } else if (str_eq(sym, "new")) {
+        if (arr_size(pars) != 2)
+          return wrERs_failE(
+            ctx, fn->ln, "2 parameters", math_itos(arr_size(pars))
+          );
+        Exp *e = arr_begin(pars)[0];
+        WrERs *rs = expWriter_run(ctx, e);
+        if (rs->is_error) return rs;
+        Type *etp = rs->tp;
+        if (str_index(" b i f s ", etp->id) == -1)
+          return wrERs_fail(ctx, e->ln, str_f(
+            "'arr.new' only allows elements of type "
+            "boolean, integer, float and string.\n"
+            "The element is of type %s", type_to_str(etp)
+          ));
+
         // Continue as normal function.
       }
     }
